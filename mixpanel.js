@@ -39,5 +39,11 @@ function onProjects() {
     return;
 }
 
+function onNotFound() {
+    mixpanel.track("Visit 404 Page", { path: window.location.pathname })
+    console.log("Visit 404 Page tracked")
+    return;
+}
+
 mixpanel.track_links("#linkedin", "LinkedIn Clicked");
 mixpanel.track_links("#github", "LinkedIn Clicked");
