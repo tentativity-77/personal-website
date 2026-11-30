@@ -109,47 +109,16 @@ main {
    browser snapshots the old page and the new page and crossfades.
    Anything with the same view-transition-name on both pages is
    treated as one object and glides from its old place to its new
-   one: the nav stays put, and the depth marker sinks or rises.
+   one: the nav stays put.
    (Needs a real server, so it works on Vercel but not when you open
    the files straight from your laptop.)
 ================================================================== */
 @view-transition { navigation: auto; }
 
 .nav     { view-transition-name: site-nav; }
-.gauge i { view-transition-name: depth-marker; }
 
 ::view-transition-old(root),
 ::view-transition-new(root) { animation-duration: 0.45s; }
-
-::view-transition-group(depth-marker) {
-  animation-duration: 0.9s;
-  animation-timing-function: var(--spring);
-}
-
-/* ---------- Depth gauge ---------- */
-.gauge {
-  position: fixed; z-index: 5;
-  right: clamp(0.75rem, 2vw, 2rem); top: 6rem; bottom: 4rem;
-  width: 1px;
-  background: color-mix(in srgb, var(--ink) 40%, transparent);
-  pointer-events: none;
-}
-.gauge i {
-  position: absolute; right: -4px;
-  top: calc(var(--d) * 20%); translate: 0 -50%;
-  width: 9px; height: 9px; border-radius: 50%;
-  background: var(--accent);
-}
-.gauge i::after {
-  content: attr(data-depth);
-  position: absolute; right: 18px; top: 50%; translate: 0 -50%;
-  font: 400 0.8125rem/1 var(--body); color: var(--ink);
-  white-space: nowrap;
-}
-@media (max-width: 48rem) {
-  .gauge { right: 0.5rem; }
-  .gauge i::after { display: none; }
-}
 
 /* ==================================================================
    TECHNIQUE 2: scroll() timeline.
